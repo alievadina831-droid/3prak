@@ -10,9 +10,13 @@ class Student:
     grades: dict = field(default_factory=dict)
 
     def average(self):
+        if not self.grades:
+            return 0.0
         return sum(self.grades.values()) / len(self.grades)
 
     def level(self):
+        if not self.grades:
+            return "бағаланбаған"
         score = self.average()
         if score >= 90:
             return "өте жақсы"
@@ -23,4 +27,6 @@ class Student:
         return "қанағаттанарлықсыз"
 
     def result(self):
+        if not self.grades:
+            return "бағалар жоқ"
         return f"{self.average():.1f} ({self.level()})"
