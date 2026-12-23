@@ -123,10 +123,10 @@ class App:
 
     def sample(self):
         for student in (
-            Student("Айбек Серіков", "ИС-21", dict(zip(SUBJECTS, (95, 92, 90)))),
-            Student("Дана Ахметова", "ИС-21", dict(zip(SUBJECTS, (80, 85, 75)))),
-            Student("Нұрлан Омаров", "ИС-22", dict(zip(SUBJECTS, (55, 60, 50)))),
-            Student("Әсел Жұмабек", "ИС-22"),
+            Student("Дина", "п-24-65", dict(zip(SUBJECTS, (95, 92, 90)))),
+            Student("Дана ", "п-24-65", dict(zip(SUBJECTS, (80, 85, 75)))),
+            Student("Диана", "п-24-65", dict(zip(SUBJECTS, (55, 60, 50)))),
+            Student("Даяна", "п-24-65"),
              ):
             if all((s.name, s.group) != (student.name, student.group) for _, s in self.db.all()):
                 self.db.add(student)
