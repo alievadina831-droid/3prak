@@ -72,7 +72,7 @@ class App:
         buttons = ttk.Frame(root, padding=(20, 0))
         buttons.pack(fill="x")
         for text, command in (("Қосу", self.add), ("Өшіру", self.delete),
-                              ("Тазалау", self.clear), ("Үлгі деректер", self.sample)):
+                      ("Тазалау", self.clear_all), ("Үлгі деректер", self.sample)):
             ttk.Button(buttons, text=text, command=command).pack(side="left", padx=(0, 8))
 
         columns = ("Аты-жөні", "Тобы", *SUBJECTS, "Нәтиже")
@@ -114,14 +114,22 @@ class App:
         for entry in self.entries:
             entry.delete(0, "end")
 
+    def clear_all(self):
+        self.clear()
+        if self.db.all() and messagebox.askyesno("Тазалау", "Барлық студентті өшіру керек пе?"):
+            for student_id, _ in self.db.all():
+                self.db.delete(student_id)
+            self.refresh()
+
     def sample(self):
         for student in (
             Student("Айбек Серіков", "ИС-21", dict(zip(SUBJECTS, (95, 92, 90)))),
             Student("Дана Ахметова", "ИС-21", dict(zip(SUBJECTS, (80, 85, 75)))),
             Student("Нұрлан Омаров", "ИС-22", dict(zip(SUBJECTS, (55, 60, 50)))),
             Student("Әсел Жұмабек", "ИС-22"),
-        ):
-            self.db.add(student)
+             ):
+            if all((s.name, s.group) != (student.name, student.group) for _, s in self.db.all()):
+                self.db.add(student)
         self.refresh()
 
     def refresh(self):
