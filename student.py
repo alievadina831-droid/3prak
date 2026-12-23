@@ -9,5 +9,8 @@ class Student:
     group: str
     grades: dict = field(default_factory=dict)
 
+    def average(self):
+        return sum(self.grades.values()) / len(self.grades)
+
     def result(self):
-        return "—"
+        return f"{self.average():.1f}"
